@@ -37,7 +37,6 @@ Performance is critical; all inputs should be processed directly
 The software would typically run on each of the unipi neuron nodes so do not need to scale beyond their own hardware.
 A single instance on each node should be enough.
 
-
 ### Availability
 
 - the system should be always available
@@ -58,3 +57,29 @@ A single instance on each node should be enough.
 
 - The application should write local logs for debugging purposes
 - All states are in principle exposed over MQTT -- which should end up in home assistant, which has the logging
+
+### Fault tolerance and resilience
+
+- Examine whether we can use a higher MQTT QoS level to ensure proper handling
+- Priority should go to handling the comms via modbus, only then MQTT
+- Application errors should worst-case trigger a restart of the application
+
+### Internationalization and localization
+
+- Nothing noteworthy here, since it's a full backend application
+
+### Monitoring and management
+
+- The application should run stand-alone on the different unipi nodes
+- The unipi nodes themselves are reachable through SSH
+- Nice-to-have: centralized, shared configuration which the different nodes pull to get updates
+- Nice-to-have: an API to manage the state of the application (e.g., to trigger a config update)
+
+### Data retention and archiving
+
+- There should be no real persistent data; log files should be handled by systemd -- which means they are rotated (?)
+
+### Interoperability
+
+- MQTT is the interface for external systems
+- nice-to-have: a HTTP API to get the status of the different I/O
