@@ -22,6 +22,8 @@ By protocol:
 - modbus: to interface between the different unipi modules
 - DALI: to interface with digital light control
 
+Hausmaus should make all relevant MQTT interfaces available through a discovery topic.
+
 ## Non-functional requirements
 
 ### Performance

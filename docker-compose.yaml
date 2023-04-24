@@ -1,0 +1,10 @@
+version: "3.7"
+
+services:
+  structurizr:
+    image: structurizr/lite
+    ports:
+      - 8080:8080
+    volumes:
+      - ./:/usr/local/structurizr/
+    user: "${UID:-1000}:${GID:-1000}"
