@@ -1,5 +1,11 @@
 # hausmaus
 
+## Architecture
+
+Proposed architecture
+
+![arch](./hausmaus.png)
+
 ## Functional requirements
 
 `hausmaus` shall be the home automation software running on the unipi neuron platform:
